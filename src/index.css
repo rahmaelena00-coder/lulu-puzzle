@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+:root {
+  --bg-blush: #fff5fa;
+  --bg-lavender: #f5efff;
+  --surface-card: #ffffff;
+  --border-soft: #f1d9ea;
+  --text-plum: #3b1d4a;
+  --text-muted: #6e4e7d;
+  --pink-primary: #ec4899;
+  --pink-deep: #db2777;
+  --pink-soft: #fce7f3;
+  --purple-accent: #8b5cf6;
+  --purple-deep: #6d28d9;
+  --purple-soft: #ede9fe;
+  --gold-coin: #f59e0b;
+  --mint-frog: #10b981;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: "Nunito", ui-rounded, "Hiragino Maru Gothic ProN", system-ui, -apple-system, sans-serif;
+    color: var(--text-plum);
+    background-color: var(--bg-blush);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.2) 0%, transparent 44%),
+      radial-gradient(circle at 50% 95%, rgba(251, 207, 232, 0.24) 0%, transparent 48%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile pastel button press */
+.btn-candy {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+.btn-candy:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+.btn-candy:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Cute idle & celebratory animations (compositor-only) */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+@keyframes wobble-cute {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  45% { transform: translateX(6px) rotate(2deg); }
+  70% { transform: translateX(-3px) rotate(-1deg); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.72); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes run-to-camera {
+  0% {
+    transform: translateY(42px) scale(0.32);
+    opacity: 0.2;
+  }
+  30% {
+    transform: translateY(-14px) scale(0.62) rotate(-4deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(6px) scale(0.84) rotate(3deg);
+  }
+  78% {
+    transform: translateY(-10px) scale(1.04) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes heart-fly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(-10deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--hx, 20px), var(--hy, -340px), 0) scale(var(--hs, 1.3)) rotate(var(--hr, 18deg));
+    opacity: 0;
+  }
+}
+
+@keyframes kiss-float {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(18px, -16px) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(88px, -96px) scale(1.55) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.45;
+  }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes eye-blink {
+  0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+  48%, 98% { transform: scaleY(0.12); }
+}
+
+@keyframes paw-kiss {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  45%, 65% { transform: rotate(-18deg) translate(-6px, -10px); }
+}
+
+@keyframes hint-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.4s ease-in-out infinite;
+}
+.animate-sparkle {
+  animation: sparkle-twinkle 2.2s ease-in-out infinite;
+}
+.animate-wobble {
+  animation: wobble-cute 320ms ease-in-out;
+}
+.animate-pop-in {
+  animation: pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-run-to-camera {
+  animation: run-to-camera 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-heart-fly {
+  animation: heart-fly var(--hd, 3.2s) ease-out infinite;
+}
+.animate-kiss-float {
+  animation: kiss-float 1.8s ease-out infinite;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.1s ease-in-out infinite;
+}
+.animate-tail {
+  transform-box: fill-box;
+  transform-origin: 0% 80%;
+  animation: tail-wag 2.2s ease-in-out infinite;
+}
+.animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eye-blink 4.2s ease-in-out infinite;
+}
+.animate-paw-kiss {
+  transform-box: fill-box;
+  transform-origin: 85% 85%;
+  animation: paw-kiss 1.8s ease-in-out infinite;
+}
+.animate-hint-bounce {
+  animation: hint-bounce 0.85s ease-in-out infinite;
+}
+
+/* 3D card flip for Bedroom Memory Game */
+.memory-card-perspective {
+  perspective: 900px;
+}
+.memory-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.memory-card-flipped {
+  transform: rotateY(180deg);
+}
+.memory-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.memory-card-front {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-sparkle,
+  .animate-run-to-camera,
+  .animate-heart-fly,
+  .animate-kiss-float,
+  .animate-pulse-ring,
+  .animate-tail,
+  .animate-blink,
+  .animate-paw-kiss,
+  .animate-hint-bounce {
+    animation: none !important;
+  }
+}

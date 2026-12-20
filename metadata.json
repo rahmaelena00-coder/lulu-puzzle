@@ -1,0 +1,8 @@
+{
+  "name": "Lulu Puzzle",
+  "description": "Help Lulu the cute grey tabby cat clean her messy house and enjoy 15 cozy pastel puzzle rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
