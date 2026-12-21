@@ -26,7 +26,8 @@ import { ArticleDetailPage } from './components/ArticleDetailPage';
 import { LevelMap } from './components/LevelMap';
 import { EndingScreen } from './components/EndingScreen';
 import { InfoPages } from './components/InfoPages';
-import { LuluSvg } from './components/LuluSvg';
+import { LiveLulu } from './components/LiveLulu';
+import { ConfettiBurst } from './components/ConfettiBurst';
 import { FixedTopBar } from './components/FixedTopBar';
 import { DressUpModal } from './components/DressUpModal';
 import { WatchVideoModal } from './components/WatchVideoModal';
@@ -43,6 +44,21 @@ import { TileMatchGame } from './components/puzzles/TileMatchGame';
 import { ColorMatchDressGame } from './components/puzzles/ColorMatchDressGame';
 import { CakeDecoratingGame } from './components/puzzles/CakeDecoratingGame';
 import { NailSalonGame } from './components/puzzles/NailSalonGame';
+import { CupcakeCatchGame } from './components/puzzles/CupcakeCatchGame';
+import { FruitSliceGame } from './components/puzzles/FruitSliceGame';
+import { BarbieLuluDressUp } from './components/puzzles/BarbieLuluDressUp';
+import { Jigsaw12Game } from './components/puzzles/Jigsaw12Game';
+import { LuluDentistGame } from './components/puzzles/LuluDentistGame';
+import { LuluDoctorGame } from './components/puzzles/LuluDoctorGame';
+import { LuluBabyCareGame } from './components/puzzles/LuluBabyCareGame';
+import { MazeGame } from './components/puzzles/MazeGame';
+import { DotToDotGame } from './components/puzzles/DotToDotGame';
+import { ColorByNumbersGame } from './components/puzzles/ColorByNumbersGame';
+import { WordSearchGame } from './components/puzzles/WordSearchGame';
+import { CrosswordGame } from './components/puzzles/CrosswordGame';
+import { SudokuKidsGame } from './components/puzzles/SudokuKidsGame';
+import { SpotDiffLevelsGame } from './components/puzzles/SpotDiffLevelsGame';
+import { HiddenPictureGame } from './components/puzzles/HiddenPictureGame';
 
 interface GameVictory {
   title: string;
@@ -397,9 +413,25 @@ export default function App() {
                 {activeGame15.id === 10 && <TileMatchGame onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
                 {activeGame15.id === 11 && <BathroomJigsaw key={`g11-${roomRunKey}`} onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} hintSignal={hintSignal} />}
                 {activeGame15.id === 12 && <LivingRoomDiff key={`g12-${roomRunKey}`} onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} hintSignal={hintSignal} />}
-                {activeGame15.id === 13 && <ColorMatchDressGame onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
-                {activeGame15.id === 14 && <CakeDecoratingGame onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
-                {activeGame15.id === 15 && <NailSalonGame onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 13 && <ColorMatchDressGame onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 14 && <CakeDecoratingGame onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 15 && <NailSalonGame onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 16 && <FinalColorMatch key={`g16-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} hintSignal={hintSignal} />}
+                {activeGame15.id === 17 && <CupcakeCatchGame key={`g17-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 18 && <FruitSliceGame key={`g18-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 19 && <BarbieLuluDressUp key={`g19-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 20 && <Jigsaw12Game key={`g20-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 21 && <LuluDentistGame key={`g21-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 22 && <LuluDoctorGame key={`g22-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 23 && <LuluBabyCareGame key={`g23-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 24 && <MazeGame key={`g24-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 25 && <DotToDotGame key={`g25-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 26 && <ColorByNumbersGame key={`g26-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 27 && <WordSearchGame key={`g27-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 28 && <CrosswordGame key={`g28-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 29 && <SudokuKidsGame key={`g29-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 30 && <SpotDiffLevelsGame key={`g30-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
+                {activeGame15.id === 31 && <HiddenPictureGame key={`g31-${roomRunKey}`} onComplete={() => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />}
               </>
             ) : activeGame15 && activeGame15.id === 5 ? (
               <CookingGame onComplete={(s) => handleGame15Complete(activeGame15.rewardCoins, activeGame15.title)} />
@@ -474,12 +506,12 @@ export default function App() {
       {/* Double Coins After Winning Any Game popup */}
       {doubleVideoPopup && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#3B1D4A]/50 px-4 py-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#3B1D4A]/55 px-4 py-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Watch video to double coins"
         >
-          <div className="w-full max-w-md bg-white rounded-3xl border-4 border-[#F9A8D4] p-6 text-center shadow-2xl animate-pop-in space-y-4">
+          <div className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white rounded-3xl border-4 border-[#F9A8D4] p-6 text-center shadow-2xl animate-pop-in space-y-4">
             <div className="w-16 h-16 mx-auto rounded-full bg-[#FEF3C7] border-2 border-[#FCD34D] flex items-center justify-center text-3xl">
               🎥
             </div>
@@ -509,31 +541,38 @@ export default function App() {
         </div>
       )}
 
-      {/* Room / Game Victory Celebration Modal */}
+      {/* Room / Game Victory Celebration Modal — strictly centered, no overlapping text */}
       {victory && !doubleVideoPopup && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#3B1D4A]/40 px-4 py-6"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#3B1D4A]/50 px-4 py-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Celebration"
         >
-          <div className="w-full max-w-md bg-white rounded-3xl border-4 border-[#F9A8D4] p-6 sm:p-7 text-center shadow-2xl animate-pop-in">
-            <div className="flex justify-center -mt-2 mb-1">
-              <LuluSvg mood="celebrate" size={142} />
+          <ConfettiBurst active count={38} />
+          <div className="relative z-10 w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white rounded-3xl border-4 border-[#F9A8D4] p-6 sm:p-7 text-center shadow-2xl animate-pop-in flex flex-col items-center gap-3">
+            <div className="flex items-center justify-center py-1">
+              <LiveLulu
+                mood="dance"
+                size={140}
+                dressColor="#EC4899"
+                hatColor="#F472B6"
+                sparkles
+              />
             </div>
-            <h2 className="font-display text-3xl font-bold text-[#6D28D9]">
+            <h2 className="font-display text-3xl font-bold text-[#6D28D9] leading-tight">
               Wonderful!
             </h2>
-            <p className="text-sm font-bold text-[#6E4E7D] mt-1">
+            <p className="text-sm font-bold text-[#6E4E7D] leading-snug">
               {victory.title} completed successfully!
             </p>
 
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FEF3C7] border border-[#FCD34D] font-display text-xl font-bold text-[#92400E] tabular-nums my-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#FEF3C7] border border-[#FCD34D] font-display text-xl font-bold text-[#92400E] tabular-nums">
               <span aria-hidden="true">🪙</span>
               <span>+{victory.baseCoins} Coins Earned</span>
             </div>
 
-            <div className="mt-4 flex flex-col gap-2.5">
+            <div className="w-full pt-2 flex flex-col gap-2.5">
               {victory.isFinalRoom ? (
                 <button
                   type="button"
@@ -554,11 +593,11 @@ export default function App() {
                     sound.playPop();
                     setVictory(null);
                     setActiveGame15(null);
-                    setScreen('MAP');
+                    setScreen('HOME');
                   }}
                   className="btn-candy w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white font-display text-xl font-bold shadow-[0_5px_0_#7E22CE] border-2 border-white cursor-pointer"
                 >
-                  <span>Back to Games &amp; House</span>
+                  <span>Back to All Games</span>
                   <ArrowRight className="w-5 h-5" />
                 </button>
               )}

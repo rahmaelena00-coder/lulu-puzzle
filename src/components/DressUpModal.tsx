@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { sound } from '../game/audio';
-import { LuluPhotoCard } from './LuluPhotoCard';
+import { LiveLulu } from './LiveLulu';
 
 interface DressUpModalProps {
   isOpen: boolean;
@@ -113,12 +113,35 @@ export const DressUpModal: React.FC<DressUpModalProps> = ({
 
         {/* Closet Body */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
-          {/* Live Lulu Photo Preview */}
+          {/* Live Lulu Preview */}
           <div className="flex flex-col items-center justify-center bg-gradient-to-b from-[#FFF5FA] to-[#FAF5FF] rounded-2xl border-2 border-[#F1D9EA] p-4">
-            <div className="my-1 animate-float-gentle">
-              <LuluPhotoCard activity="dressup" size={136} />
+            <div className="my-1">
+              <LiveLulu
+                size={156}
+                mood={notice?.includes('Unlocked') ? 'dance' : 'happy'}
+                hatColor={
+                  equippedHat === 'frog-lavender'
+                    ? '#A78BFA'
+                    : equippedHat === 'frog-mint'
+                      ? '#34D399'
+                      : equippedHat === 'frog-gold'
+                        ? '#FBBF24'
+                        : '#F472B6'
+                }
+                dressColor={
+                  equippedDress === 'dress-purple'
+                    ? '#8B5CF6'
+                    : equippedDress === 'dress-sky'
+                      ? '#38BDF8'
+                      : equippedDress === 'dress-rainbow'
+                        ? '#EC4899'
+                        : '#F472B6'
+                }
+                sparkles={equippedDress === 'dress-rainbow' || equippedHat === 'frog-gold'}
+                speechText={notice || 'Try on outfits! 👗'}
+              />
             </div>
-            <div className="mt-2 flex items-center gap-3 text-xs font-bold text-[#7C3AED]">
+            <div className="mt-2 flex flex-wrap justify-center items-center gap-2 text-xs font-bold text-[#7C3AED]">
               <span className="px-3 py-1 rounded-full bg-white border border-[#E9D5FF] shadow-xs">
                 Hat: {HATS.find((h) => h.id === equippedHat)?.name}
               </span>
@@ -126,9 +149,6 @@ export const DressUpModal: React.FC<DressUpModalProps> = ({
                 Outfit: {DRESSES.find((d) => d.id === equippedDress)?.name}
               </span>
             </div>
-            {notice && (
-              <p className="mt-2 text-xs font-bold text-[#10B981] animate-pop-in">{notice}</p>
-            )}
           </div>
 
           {/* Category Tabs */}

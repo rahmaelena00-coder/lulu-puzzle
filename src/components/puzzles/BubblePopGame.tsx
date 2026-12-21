@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { sound } from '../../game/audio';
+import { LiveLulu } from '../LiveLulu';
 
 interface BubblePopProps {
   onComplete: (stars: number) => void;
@@ -76,6 +77,13 @@ export const BubblePopGame: React.FC<BubblePopProps> = ({ onComplete }) => {
   return (
     <div className="w-full max-w-2xl mx-auto px-4 pb-8 text-center">
       <div className="bg-white/95 rounded-3xl border-2 border-[#F1D9EA] p-6 shadow-sm space-y-4">
+        <div className="flex items-center justify-center gap-3">
+          <LiveLulu size={78} mood={gameOver ? 'dance' : 'happy'} interactive={false} poseBadge="🫧" />
+          <div className="text-left">
+            <h2 className="font-display text-2xl font-bold text-[#6D28D9]">Bubble Pop Lulu</h2>
+            <p className="text-xs sm:text-sm font-bold text-[#6E4E7D]">Pop 30 pink bubbles in 60 seconds!</p>
+          </div>
+        </div>
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFF5FA] rounded-2xl border border-[#F9A8D4] font-display text-base font-bold text-[#6D28D9]">
           <span>Popped: {poppedCount} / 30</span>
           <span className="tabular-nums">⏱️ {timeLeft}s</span>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { sound } from '../../game/audio';
+import { LiveLulu } from '../LiveLulu';
 
 interface TileMatchProps {
   onComplete: (stars: number) => void;
@@ -40,8 +41,13 @@ export const TileMatchGame: React.FC<TileMatchProps> = ({ onComplete }) => {
   return (
     <div className="w-full max-w-2xl mx-auto px-4 pb-8 text-center">
       <div className="bg-white/95 rounded-3xl border-2 border-[#F1D9EA] p-6 shadow-sm space-y-4">
-        <h2 className="font-display text-2xl font-bold text-[#6D28D9]">Tile Match 3</h2>
-        <p className="text-sm font-bold text-[#6E4E7D]">Match 3 cute tiles in a row! ({matches}/3 matches)</p>
+        <div className="flex items-center justify-center gap-3">
+          <LiveLulu size={78} mood={matches >= 3 ? 'dance' : 'happy'} interactive={false} poseBadge="🍓" />
+          <div className="text-left">
+            <h2 className="font-display text-2xl font-bold text-[#6D28D9]">Tile Match 3</h2>
+            <p className="text-xs sm:text-sm font-bold text-[#6E4E7D]">Match 3 cute tiles in a row! ({matches}/3 matches)</p>
+          </div>
+        </div>
 
         <div className="grid grid-cols-4 gap-3 max-w-xs mx-auto">
           {board.map((tile, i) => {

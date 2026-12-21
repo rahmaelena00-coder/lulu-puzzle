@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { InfoPageId } from '../game/types';
 import { Article, ARTICLES } from '../data/articles';
-import { Game15Meta } from '../game/games15';
-import { LuluSvg } from './LuluSvg';
+import { GAMES_15, Game15Meta } from '../game/games15';
+import { LiveLulu, LiveLuluMood } from './LiveLulu';
+import { DancingLuluShowcase } from './DancingLuluShowcase';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { ArticleCoverArt } from './ArticlesPage';
 import { AllGamesSection } from './AllGamesSection';
-
-const NEW_LULU_LOGO_URL = '/assets/aistudio/IMG-20261220-WA4521_80a2bb85.jpg';
 
 interface HomeScreenProps {
   onPlay: () => void;
@@ -25,6 +24,15 @@ interface HomeScreenProps {
   shortcutsDisabled?: boolean;
 }
 
+const HOME_SPEECHES = [
+  'Play with me! 💖',
+  "I'm hungry! 🍰",
+  "Let's dress up! 👗",
+  'Tap my cheeks! 😊',
+  'Try my Makeup Salon! 💄',
+  "Let's learn & play! 🌟",
+];
+
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   onPlay,
   onSelectGame15,
@@ -38,10 +46,21 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onToggleMusic,
   shortcutsDisabled = false,
 }) => {
-  const [imgError, setImgError] = useState(false);
+  const [speechIdx, setSpeechIdx] = useState(0);
+  const [heroMood, setHeroMood] = useState<LiveLuluMood>('wave');
+  const [danceMode, setDanceMode] = useState(true);
 
   useEffect(() => {
-    document.title = 'Lulu Puzzle – Cute Cat Room Cleaning Game';
+    document.title = 'Lulu Puzzle – Cute Cat Games & Kids Puzzles';
+  }, []);
+
+  // Rotate speech bubble every 5 seconds
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setSpeechIdx((idx) => (idx + 1) % HOME_SPEECHES.length);
+      setHeroMood((prev) => (prev === 'wave' ? 'happy' : prev === 'happy' ? 'jump' : 'wave'));
+    }, 5000);
+    return () => window.clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -62,19 +81,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <div className="min-h-screen w-full flex flex-col justify-between relative overflow-x-clip bg-gradient-to-b from-[#FFF5FA] via-[#FAF5FF] to-[#FCE7F3]">
-      {/* Background cover wash using the new main image */}
-      {!imgError && (
-        <div className="absolute inset-0 pointer-events-none opacity-15 overflow-hidden">
-          <img
-            src={NEW_LULU_LOGO_URL}
-            alt=""
-            className="w-full h-full object-cover filter blur-xl scale-110"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-      )}
-
-      {/* Top Navigation Menu: Home | Play | Articles | About Us | Contact Us */}
+      {/* Top Navigation Menu */}
       <SiteHeader
         active="home"
         sfxEnabled={sfxEnabled}
@@ -88,25 +95,35 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       <main className="relative z-10 flex-1 w-full">
-        {/* Hero Section with the new uploaded MAIN logo / hero image */}
-        <section className="max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 px-4 pt-6 sm:pt-10 pb-10">
-          {!imgError ? (
-            <div className="relative shrink-0 animate-float-gentle">
-              <div className="w-[260px] sm:w-[310px] lg:w-[340px] rounded-[2rem] overflow-hidden border-4 border-white shadow-[0_20px_50px_rgba(236,72,153,0.28)] bg-[#FFF8FB]">
-                <img
-                  src={NEW_LULU_LOGO_URL}
-                  alt="Lulu Puzzle main logo artwork"
-                  className="w-full h-auto block object-cover aspect-[9/14.5] object-[50%_50%]"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
+        {/* Hero Section with LIVE Animated Interactive Lulu (replaces big static banner) */}
+        <section className="max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 px-4 pt-6 sm:pt-10 pb-8">
+          <div className="relative shrink-0 flex flex-col items-center justify-center rounded-[2.5rem] bg-white/85 backdrop-blur-xs border-4 border-white shadow-[0_20px_50px_rgba(236,72,153,0.25)] px-5 sm:px-7 pt-5 pb-4 min-w-[280px] sm:min-w-[330px]">
+            {danceMode ? (
+              <DancingLuluShowcase size={256} />
+            ) : (
+              <>
+                <LiveLulu
+                  mood={heroMood}
+                  size={248}
+                  dressColor="#F472B6"
+                  hatColor="#F472B6"
+                  speechText={HOME_SPEECHES[speechIdx]}
+                  sparkles
+                  poseBadge="🧩"
                 />
-              </div>
-            </div>
-          ) : (
-            <div className="animate-float-gentle">
-              <LuluSvg mood="wave" size={220} />
-            </div>
-          )}
+                <p className="mt-2.5 text-xs font-extrabold text-[#7C3AED]">
+                  Tap Lulu&apos;s cheeks, belly, or head!
+                </p>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => setDanceMode((d) => !d)}
+              className="mt-2.5 text-[11px] font-extrabold text-[#DB2777] hover:text-[#6D28D9] underline underline-offset-4 cursor-pointer"
+            >
+              {danceMode ? 'Switch to Tap & Tickle Lulu' : 'Watch Dancing Loop ✨'}
+            </button>
+          </div>
 
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-md">
             <p className="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#8B5CF6] mb-1">
@@ -116,14 +133,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               Lulu Puzzle
             </h1>
             <p className="text-base sm:text-lg font-bold text-[#513261] mt-3 mb-6">
-              15 Cozy Games! Help Lulu clean her house, cook cakes, style outfits, and play fun puzzles.
+              {GAMES_15.length} Cozy &amp; Educational Games! Play with live animated Lulu, cook cakes, do makeup, dress up, and solve puzzles.
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full">
               <button
                 type="button"
                 onClick={onPlay}
-                className="btn-candy flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white font-display text-xl font-bold shadow-md cursor-pointer"
+                className="btn-candy flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white font-display text-xl font-bold shadow-md cursor-pointer"
               >
                 <Play className="w-6 h-6 fill-white" />
                 <span>Pick Room to Clean</span>
@@ -140,7 +157,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         </section>
 
-        {/* Section: All Games (15 cards) */}
+        {/* Sections: Learn & Play + All Games (31 cards) */}
         <AllGamesSection onSelectGame={onSelectGame15} />
 
         {/* Latest Articles Section */}

@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-
-const LULU_PHOTO = '/assets/aistudio/IMG-20261220-WA4521_80a2bb85.jpg';
+import React from 'react';
+import { LiveLulu, LiveLuluMood } from './LiveLulu';
 
 type LuluActivity =
   | 'cooking'
@@ -23,58 +22,43 @@ export const LuluPhotoCard: React.FC<LuluPhotoCardProps> = ({
   size = 140,
   className = '',
 }) => {
-  const [imgError, setImgError] = useState(false);
-
-  // Activity-specific badge icon & border theme
-  const getBadge = () => {
+  const getConfig = (): { mood: LiveLuluMood; emoji: string } => {
     switch (activity) {
       case 'cooking':
-        return { emoji: '🍳', label: 'Chef Lulu' };
+        return { mood: 'happy', emoji: '🍳' };
       case 'makeup':
-        return { emoji: '💄', label: 'Salon Lulu' };
+        return { mood: 'blush', emoji: '💄' };
       case 'dressup':
-        return { emoji: '👗', label: 'Stylist Lulu' };
+        return { mood: 'wave', emoji: '👗' };
       case 'pet':
-        return { emoji: '🫧', label: 'Clean Lulu' };
+        return { mood: 'purr', emoji: '🫧' };
       case 'cleaning':
-        return { emoji: '🧹', label: 'Tidy Lulu' };
+        return { mood: 'happy', emoji: '🧹' };
       case 'memory':
-        return { emoji: '🃏', label: 'Smart Lulu' };
+        return { mood: 'wave', emoji: '🃏' };
       case 'celebrate':
-        return { emoji: '🌟', label: 'Yay Lulu!' };
+        return { mood: 'dance', emoji: '🌟' };
       default:
-        return { emoji: '💖', label: 'Sweet Lulu' };
+        return { mood: 'idle', emoji: '💖' };
     }
   };
 
-  const badge = getBadge();
-
-  if (imgError) {
-    return (
-      <div
-        style={{ width: size, height: size }}
-        className={`rounded-full bg-[#FCE7F3] border-4 border-[#F9A8D4] flex items-center justify-center text-4xl shadow-md ${className}`}
-      >
-        🐱
-      </div>
-    );
-  }
+  const cfg = getConfig();
+  const isSmall = size <= 64;
 
   return (
     <div
+      className={`relative inline-flex items-center justify-center shrink-0 select-none ${className}`}
       style={{ width: size, height: size }}
-      className={`relative rounded-full overflow-hidden border-[4px] border-white shadow-[0_10px_30px_rgba(236,72,153,0.3)] ring-4 ring-[#F9A8D4] bg-[#FFF5FA] shrink-0 select-none ${className}`}
     >
-      <img
-        src={LULU_PHOTO}
-        alt="Lulu the cute grey tabby cat in pink frog dress"
-        className="w-full h-full object-cover object-[50%_38%] scale-110 hover:scale-105 transition-transform duration-300"
-        referrerPolicy="no-referrer"
-        onError={() => setImgError(true)}
+      <LiveLulu
+        mood={cfg.mood}
+        size={Math.round(size * (isSmall ? 0.98 : 0.94))}
+        interactive={!isSmall}
+        sparkles={activity === 'celebrate'}
+        poseBadge={isSmall ? undefined : cfg.emoji}
+        frameShape={isSmall ? 'circle' : 'rounded'}
       />
-      <div className="absolute bottom-1 right-1 bg-white/92 backdrop-blur-xs px-2 py-0.5 rounded-full border border-pink-200 text-[11px] font-extrabold text-[#DB2777] shadow-xs flex items-center gap-1">
-        <span>{badge.emoji}</span>
-      </div>
     </div>
   );
 };

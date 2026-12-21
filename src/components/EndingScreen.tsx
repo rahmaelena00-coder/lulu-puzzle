@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, RotateCcw, Share2, Star } from 'lucide-react';
 import { sound } from '../game/audio';
-import { LuluPhotoCard } from './LuluPhotoCard';
+import { DancingLuluShowcase } from './DancingLuluShowcase';
 
 interface EndingScreenProps {
   totalStars: number;
@@ -129,8 +129,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
 
       {/* Main celebration card */}
       <div className="relative z-20 w-full max-w-xl text-center">
-        <div className="relative inline-block animate-run-to-camera mb-3">
-          <LuluPhotoCard activity="celebrate" size={220} />
+        <div className="relative inline-flex justify-center mb-4">
+          <DancingLuluShowcase size={236} showControls={false} />
           {phase === 'kiss' && (
             <svg
               viewBox="0 0 40 40"

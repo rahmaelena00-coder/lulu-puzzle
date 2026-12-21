@@ -194,6 +194,27 @@ class LuluAudioEngine {
       this.playTone(f, f * 1.02, 0.22, 0.055, 'sine', 0.2 + i * 0.07);
     });
   }
+
+  public playMeow(): void {
+    this.playTone(620, 920, 0.12, 0.09, 'triangle', 0);
+    this.playTone(920, 560, 0.18, 0.08, 'sine', 0.1);
+  }
+
+  public playGiggle(): void {
+    [760, 920, 820, 1020].forEach((f, i) => {
+      this.playTone(f, f * 1.12, 0.075, 0.075, 'sine', i * 0.07);
+    });
+  }
+
+  public playPurr(): void {
+    this.playTone(130, 165, 0.16, 0.05, 'triangle', 0);
+    this.playTone(155, 125, 0.18, 0.05, 'sine', 0.15);
+    this.playTone(135, 170, 0.16, 0.05, 'triangle', 0.3);
+  }
+
+  public playSlice(): void {
+    this.playTone(980, 320, 0.08, 0.09, 'triangle', 0);
+  }
 }
 
 export const sound = new LuluAudioEngine();

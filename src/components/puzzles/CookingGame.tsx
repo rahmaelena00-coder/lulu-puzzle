@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Sparkles } from 'lucide-react';
 import { sound } from '../../game/audio';
-import { LuluPhotoCard } from '../LuluPhotoCard';
+import { LiveLulu, LiveLuluMood } from '../LiveLulu';
+import { ConfettiBurst } from '../ConfettiBurst';
 
 interface CookingGameProps {
   onComplete: (stars: number) => void;
@@ -18,6 +18,7 @@ const INGREDIENTS = [
 export const CookingGame: React.FC<CookingGameProps> = ({ onComplete }) => {
   const [bowl, setBowl] = useState<string[]>([]);
   const [step, setStep] = useState<'mix' | 'bake' | 'decorate' | 'done'>('mix');
+  const [mood, setMood] = useState<LiveLuluMood>('idle');
   const [message, setMessage] = useState('Step 1: Tap all 5 yummy ingredients to add them to Lulu’s mixing bowl!');
 
   const addIngredient = (name: string) => {
@@ -26,7 +27,10 @@ export const CookingGame: React.FC<CookingGameProps> = ({ onComplete }) => {
     sound.playPop();
     const next = [...bowl, name];
     setBowl(next);
+    setMood('jump');
+    window.setTimeout(() => setMood('idle'), 650);
     if (next.length === 5) {
+      sound.playGiggle();
       setMessage('All 5 ingredients added! Tap "Bake Cake" to put it in the oven.');
     } else {
       setMessage(`Added ingredient (${next.length}/5)`);
@@ -37,10 +41,12 @@ export const CookingGame: React.FC<CookingGameProps> = ({ onComplete }) => {
     if (bowl.length < 5 || step !== 'mix') return;
     sound.playCorrect();
     setStep('bake');
+    setMood('happy');
     setMessage('Cake is baking in the warm oven...');
     window.setTimeout(() => {
       sound.playSnap();
       setStep('decorate');
+      setMood('laugh');
       setMessage('Step 3: Tap to decorate the cake with fresh strawberry cream!');
     }, 1200);
   };
@@ -48,16 +54,27 @@ export const CookingGame: React.FC<CookingGameProps> = ({ onComplete }) => {
   const handleDecorate = () => {
     if (step !== 'decorate') return;
     sound.playRoomWin();
+    sound.playMeow();
     setStep('done');
+    setMood('dance');
     setMessage('Cake Ready! Delicious strawberry cake baked & decorated for Lulu!');
-    window.setTimeout(() => onComplete(3), 1000);
+    window.setTimeout(() => onComplete(3), 1200);
   };
 
   return (
     <div className="w-full max-w-2xl mx-auto px-4 pb-8 text-center">
+      <ConfettiBurst active={step === 'done'} count={34} />
       <div className="bg-white/95 rounded-3xl border-2 border-[#F1D9EA] p-6 shadow-sm space-y-5">
-        <div className="flex justify-center -my-2">
-          <LuluPhotoCard activity="cooking" size={130} />
+        <div className="flex justify-center">
+          <LiveLulu
+            size={152}
+            mood={mood}
+            dressColor="#F472B6"
+            hatColor="#F472B6"
+            sparkles={step === 'done'}
+            poseBadge={step === 'done' ? '🎂' : '🍳'}
+            speechText={step === 'done' ? 'Yummy cake! 🎂' : step === 'bake' ? 'Smells so good!' : 'Let’s bake! 🍓'}
+          />
         </div>
         <h2 className="font-display text-2xl font-bold text-[#6D28D9]">Cooking With Lulu</h2>
         <p className="text-sm font-bold text-[#6E4E7D]">{message}</p>
